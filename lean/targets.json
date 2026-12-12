@@ -24,6 +24,30 @@
           "value": "这个猜想考察各个斐波那契分拆计数首次出现时所给出的本原比值，是否能趋近于无穷多个不同的实数。"
         }
       },
+      "review": {
+        "boundary_cases": "The count one and the integer zero are outside the primitive ratio definition. Single-part Zeckendorf expansions are allowed. The radius must be positive and each witness must differ from its center.",
+        "correspondence": {
+          "conclusion": "Infinitely many distinct real centers each have a member of the full primitive ratio set at positive distance strictly below every prescribed positive radius.",
+          "correspondence": "The shifted Fibonacci function and the bounded powerset count the source partitions. The smallest-solution and list predicates pick the desired single block. Its folded continued fraction equals the paper’s reduced ratio, and the real neighborhood predicate defines its accumulation points.",
+          "definitions": "The definitions retain the paper’s Fibonacci shift, distinct-index partitions, the least positive solution for each count, and simplicity of its Zeckendorf representation. The ratio is the corresponding finite negative continued fraction.",
+          "hypotheses": "The count is greater than one, the integer is its least positive solution, and the positive Zeckendorf indices are separated by gaps of at least two and have a common parity.",
+          "reviewer": "site-review-hslLM1-hjHtdzKEHqeuNSAgrIJgc1zbE00A1OgCuG3E",
+          "scope": "The target states the affirmative claim in the unnumbered paragraph after Figure One. The numbered conjecture that follows discusses midpoint reflection and two identified limit points.",
+          "source_statement": "In the paragraph following Figure One in Section Eight, Weinstein conjectures that the set of reduced ratios over all primitive counts has infinitely many limit points."
+        },
+        "dependencies": "The correspondence uses the elementary index bound, the unique Zeckendorf representation, the finite continued fraction in Equation Ten and the reduced denominator identity from Lemma Three dot Two and Proposition Three dot Three.",
+        "domains": "Counts and indices are natural numbers. The minimum ranges over positive integers. The source ratios are rational values viewed in the reals, and both neighborhood radii and centers are real.",
+        "evidence": {
+          "audit_sha256": "1586cf92e56537beece591840a52f0cd1d87f305e43cf2ddca81c7751d9b6f15",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a81c4d009f226a3abd3c0dd8b4c609ad26cd007f2a609198e069071dbf09ed50"
+        },
+        "nonvacuity": "The integer three realizes the count two for the first time, has a one-part Zeckendorf representation and supplies one half. The source also gives explicit primitive ratios for Fibonacci counts.",
+        "preparer": "site-publication-e6064c7dffa2f2856fcef2605445ec78b7608f19",
+        "reviewer": "site-review-hslLM1-hjHtdzKEHqeuNSAgrIJgc1zbE00A1OgCuG3E",
+        "source_sha256": "ca06de6ece614c6e01280cf49bee6292b1da5b7bb100ea3c494945f65a35c3c9",
+        "target_digest": "8aec206793a73b7d27503c21572fe073ae9e9377c5778d7563d3f4f9ee2e2575"
+      },
       "source": {
         "authors": [
           "F. V. Weinstein"
@@ -34,7 +58,7 @@
         "revision": "e6064c7dffa2f2856fcef2605445ec78b7608f19",
         "sha256": "ca06de6ece614c6e01280cf49bee6292b1da5b7bb100ea3c494945f65a35c3c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8aec206793a73b7d27503c21572fe073ae9e9377c5778d7563d3f4f9ee2e2575"
     }
   }
