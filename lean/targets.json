@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-035643-E536-FibonacciPrimitiveRatiosHaveInfinitelyManyLimitPoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $F$-primitive integer $k>1$, let $m(k)$ be the numerator of the reduced fraction $\\Pi(m_F(k))=m(k)/k$ defined below. View $\\mathbb{P}=\\{m(k)/k : k>1,\\ k\\text{ is }F\\text{-primitive}\\}$ as a subset of $\\mathbb{R}$.\n\nProve or disprove that $\\mathbb{P}$ has infinitely many distinct limit points. A real number $x$ is a limit point if every $\\varepsilon>0$ admits an $r\\in\\mathbb{P}$ with $0<|r-x|<\\varepsilon$.",
+          "title": "Weinstein’s conjecture on infinitely many limit points of F-primitive ratios",
+          "value": "The conjecture asks whether the primitive ratios obtained from the least integers that realize Fibonacci partition counts have infinitely many distinct accumulation points."
+        },
+        "zh": {
+          "statement": "对每个 $F$-本原整数 $k>1$，令 $m(k)$ 为下文定义的既约分数 $\\Pi(m_F(k))=m(k)/k$ 的分子。将 $\\mathbb{P}=\\{m(k)/k : k>1,\\ k\\text{ 为 }F\\text{-本原数}\\}$ 视为 $\\mathbb{R}$ 的子集。\n\n证明或否证 $\\mathbb{P}$ 有无穷多个不同的极限点。若对每个 $\\varepsilon>0$，都存在 $r\\in\\mathbb{P}$ 满足 $0<|r-x|<\\varepsilon$，则称实数 $x$ 为极限点。",
+          "title": "Weinstein 关于 F-本原比值有无穷多个极限点的猜想",
+          "value": "这个猜想考察各个斐波那契分拆计数首次出现时所给出的本原比值，是否能趋近于无穷多个不同的实数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "F. V. Weinstein"
+        ],
+        "locator": "Section Eight, the paragraph after Figure One and immediately before Conjecture Eight dot Five.",
+        "path": "README.md",
+        "prior_credit": "F. V. Weinstein proposed the infinite limit point conjecture and gave explicit primitive ratios for Fibonacci values of the partition count in the example after Definition Eight dot One.",
+        "revision": "e6064c7dffa2f2856fcef2605445ec78b7608f19",
+        "sha256": "ca06de6ece614c6e01280cf49bee6292b1da5b7bb100ea3c494945f65a35c3c9"
+      },
+      "state": "preparing",
+      "target_digest": "8aec206793a73b7d27503c21572fe073ae9e9377c5778d7563d3f4f9ee2e2575"
+    }
+  }
 }
