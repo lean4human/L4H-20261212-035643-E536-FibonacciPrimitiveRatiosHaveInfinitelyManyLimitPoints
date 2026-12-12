@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value at index zero initializes the recurrence. Only the copy of one at index one is eligible as a part.",
+      "clause": "fibonacci-indexing",
+      "conclusion": "The shifted function returns the paper’s part size at each index used in a partition.",
+      "definitions": "Shifting the conventional Fibonacci function by one gives the paper’s first two values, both equal to one.",
+      "dependencies": "The standard Fibonacci initial values and recurrence in Mathlib justify the shift.",
+      "hypotheses": "The recurrence begins at index two, so both preceding indices are valid.",
+      "nonvacuity": "The first three eligible part sizes are one, two and three, fixing the indexing at the smallest inputs.",
+      "quantifiers": "The two starting values and the recurrence determine all nonnegative indices. Eligible partition indices start at one.",
+      "scope_and_credit": "The indexing convention comes from the opening definition in Weinstein’s Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset has sum zero and is excluded for every positive input. The repeated initial one at index zero is excluded.",
+      "clause": "partition-count",
+      "conclusion": "The filtered cardinality equals the number of Fibonacci partitions defined in Section One.",
+      "definitions": "Filtering the powerset by the Fibonacci sum implements a count of distinct-index representations with order ignored.",
+      "dependencies": "The Fibonacci recurrence gives the index bound by induction. A set of distinct indices determines exactly one increasing list.",
+      "hypotheses": "All usable indices are positive. The part at a positive index is at least that index, so no index beyond the integer can contribute.",
+      "nonvacuity": "Three has two representations, as a single part and as the sum of one and two.",
+      "quantifiers": "For each positive integer, count all finite sets of eligible indices whose corresponding parts sum to that integer.",
+      "scope_and_credit": "Weinstein’s introductory partition definition and counting function supply the count used throughout the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded by the positive-domain convention. The excluded count one does not enter the ratio set.",
+      "clause": "minimum",
+      "conclusion": "The chosen integer is exactly the least solution in Definition Eight dot One.",
+      "definitions": "The existence and exclusion conditions encode the least positive integer with the required partition count.",
+      "dependencies": "Least-element reasoning on the naturals and the partition count identify the minimum uniquely.",
+      "hypotheses": "The witness has the specified count and the minimum comparison ranges over all smaller positive integers.",
+      "nonvacuity": "A one-part Zeckendorf representation at index twice the requested count minus one realizes that count by Proposition Three dot Three. The positive solution set therefore has a least element.",
+      "quantifiers": "A witness consists of a count greater than one and a positive integer attaining it, with every smaller positive integer checked.",
+      "scope_and_credit": "Definition Eight dot One supplies the minimum. The decomposition in Theorem Eight dot Four is unnecessary for this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is permitted and its gap condition holds vacuously. Positivity of the head and the sum condition still apply.",
+      "clause": "zeckendorf",
+      "conclusion": "The list is the index list of the unique Zeckendorf representation of the minimum.",
+      "definitions": "The pairwise separation condition is equivalent to the consecutive gap condition. Addition along the ordered indices reconstructs the integer.",
+      "dependencies": "Definitions Two dot Three and Two dot Eight give the gap rule and the Zeckendorf convention, including uniqueness.",
+      "hypotheses": "All indices are positive, and two or more successive indices have a gap of at least two.",
+      "nonvacuity": "The integer three has a Zeckendorf representation consisting of the single part at index three.",
+      "quantifiers": "The first index and the list of later indices range over naturals and form a nonempty list for each positive integer under consideration.",
+      "scope_and_credit": "The formal list expresses Weinstein’s Zeckendorf indexing using the standard uniqueness fact cited in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parities are allowed. A single part satisfies the same-parity condition.",
+      "clause": "primitivity",
+      "conclusion": "A count supplies a primitive ratio exactly when its least positive solution has a single parity block.",
+      "definitions": "A list with common parity is simple, and a count above one is primitive exactly when its least solution has such a list.",
+      "dependencies": "Definitions Two dot Four, Two dot Nine and Eight dot One connect the simple index list to primitivity of the count.",
+      "hypotheses": "The parity condition is imposed on the least solution identified by the earlier conjuncts.",
+      "nonvacuity": "The minimum for count two is three, with a single odd index, so the primitive predicate has a concrete witness.",
+      "quantifiers": "The simplicity condition checks every member of the Zeckendorf list against the parity of its first member.",
+      "scope_and_credit": "Primitivity here is Weinstein’s property of a partition count. The source gives primes and other examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a singleton the zip is empty and the first coefficient remains. All coefficients after the first are at least two.",
+      "clause": "continued-fraction-coefficients",
+      "conclusion": "Zipping the original list with its tail and prepending the first coefficient gives the coefficient list in the source order.",
+      "definitions": "Natural division by two of the two nonnegative differences implements the corresponding floor operations.",
+      "dependencies": "Definition Two dot Five supplies the formulas. The gap condition supplies the bound on every coefficient after the first.",
+      "hypotheses": "The first index is positive and the list is increasing, so natural subtraction agrees with the intended differences.",
+      "nonvacuity": "The single index three produces the coefficient two, which evaluates to a ratio of one half.",
+      "quantifiers": "The first coefficient uses the first index, and each later coefficient uses its gap from the immediately preceding index.",
+      "scope_and_credit": "The vector belongs to the single block of the simple partition and follows Weinstein’s coefficient prescription.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty suffix has value zero. The suffix bounds keep all denominators positive, including when the first coefficient is one.",
+      "clause": "continued-fraction-evaluation",
+      "conclusion": "The folded real value equals the real image of the negative continued fraction given by Equation Ten.",
+      "definitions": "The right fold with terminal value zero implements the recursive finite negative continued fraction in the real numbers.",
+      "dependencies": "Lemma Three dot Two and Equation Ten identify the folded value with the reduced rational assigned to the block.",
+      "hypotheses": "The first coefficient is at least one. Subsequent coefficients are at least two and their suffix values lie below one.",
+      "nonvacuity": "A single coefficient evaluates to its reciprocal, so the recursion agrees with the one-part formula.",
+      "quantifiers": "Evaluation proceeds through the finitely many coefficients from the last coefficient back to the first.",
+      "scope_and_credit": "The finite negative continued fraction is Weinstein’s map for one simple block. Its empty suffix convention encodes the last reciprocal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain of counts is unbounded, while the sample plotted in Figure One has a finite range.",
+      "clause": "ratio-set",
+      "conclusion": "The membership predicate captures exactly the ratios used in the paragraph following Figure One, embedded as a subset of the reals.",
+      "definitions": "The real value obtained by the fold is the quotient whose reduced numerator is assigned by Definition Eight dot One.",
+      "dependencies": "The least solution and Zeckendorf representation are unique, and Lemma Three dot Two establishes irreducibility of the single-block fraction.",
+      "hypotheses": "Primitivity ensures there is only one block. Proposition Three dot Three then identifies its reduced denominator with the partition count.",
+      "nonvacuity": "The primitive count two contributes the real number one half, and the source gives primitive counts at arbitrarily large Fibonacci values.",
+      "quantifiers": "Membership is existential over every natural count greater than one together with witnesses for its least solution and simple index list.",
+      "scope_and_credit": "The ratio belongs to Weinstein’s unnumbered conjecture at the paragraph immediately following Figure One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness may depend on the radius. Zero radius is excluded and the center itself cannot serve as a witness.",
+      "clause": "infinitely-many-limit-points",
+      "conclusion": "The set of real centers satisfying the neighborhood condition is infinite, which is the affirmative proposition asked about by the source.",
+      "definitions": "The inequality in the manuscript is equivalent to the Lean conjunction of a distinct witness and a strict upper bound on absolute distance.",
+      "dependencies": "The real absolute value describes the usual topology and set infinitude counts distinct centers irrespective of the multiplicity of ratios.",
+      "hypotheses": "There is no added assumption on the center. The positive radius and ratio membership appear inside the limit-point predicate.",
+      "nonvacuity": "The source gives two explicit subsequences whose limits illustrate the predicate. This evidence leaves infinitude of the set of centers open.",
+      "quantifiers": "Each candidate center is real. For each positive real radius the condition requires some member of the ratio set inside the deleted neighborhood.",
+      "scope_and_credit": "The obligation follows the tentative sentence at the end of the paragraph after Figure One. The next numbered conjecture makes a separate reflection statement and names two limit points.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a81c4d009f226a3abd3c0dd8b4c609ad26cd007f2a609198e069071dbf09ed50",
+  "repository": "lean4human/L4H-20261212-035643-E536-FibonacciPrimitiveRatiosHaveInfinitelyManyLimitPoints",
+  "reviewer_operation": "site-review-hslLM1-hjHtdzKEHqeuNSAgrIJgc1zbE00A1OgCuG3E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen definitions, the ratio membership predicate and the deleted-neighborhood clause account for the entire assertion in Weinstein’s paragraph after Figure One. The freeze keeps the unbounded range of primitive counts, the least positive solution, the same-parity Zeckendorf condition, the reduced ratio and the infinitude of its real limit-point set. The finite histogram motivated the conjecture, and the succeeding numbered conjecture concerns reflection and two specified limit points.",
+  "source_digest": "ca06de6ece614c6e01280cf49bee6292b1da5b7bb100ea3c494945f65a35c3c9",
+  "target_id": "proposition"
+}
