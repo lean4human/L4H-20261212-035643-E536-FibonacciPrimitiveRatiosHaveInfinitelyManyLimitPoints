@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the paper’s Fibonacci indexing $f_0=f_1=1$ and $f_i=f_{i-1}+f_{i-2}$ for $i\\ge 2$.",
+      "id": "fibonacci-indexing",
+      "lean_fragment": "let fib (i : ℕ) : ℕ := Nat.fib (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $F(n)$ count its representations as sums of distinct $f_i$ with $i\\ge 1$.",
+      "id": "partition-count",
+      "lean_fragment": "let partitionCount (n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).powerset.filter (fun indices => indices.sum fib = n)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $k>1$, let $m_F(k)$ be the least positive integer $n$ with $F(n)=k$.",
+      "id": "minimum",
+      "lean_fragment": "      1 < k ∧\n      0 < n ∧\n      partitionCount n = k ∧\n      (∀ t : ℕ, 0 < t → t < n → partitionCount t ≠ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Zeckendorf representation $n=f_{i_1}+\\cdots+f_{i_h}$ has $i_1\\ge 1$ and $i_{j+1}-i_j\\ge 2$ for $1\\le j<h$.",
+      "id": "zeckendorf",
+      "lean_fragment": "      (first :: rest).Pairwise (fun i j => i + 2 ≤ j) ∧\n      (∀ i ∈ (first :: rest), 0 < i ∧ i % 2 = first % 2) ∧\n      ((first :: rest).map fib).sum = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $n$ is $f$-simple if all these indices have the same parity. The integer $k>1$ is $F$-primitive if $m_F(k)$ is $f$-simple.",
+      "id": "primitivity",
+      "lean_fragment": "      1 < k ∧\n      0 < n ∧\n      partitionCount n = k ∧\n      (∀ t : ℕ, 0 < t → t < n → partitionCount t ≠ k) ∧\n      (first :: rest).Pairwise (fun i j => i + 2 ≤ j) ∧\n      (∀ i ∈ (first :: rest), 0 < i ∧ i % 2 = first % 2) ∧\n      ((first :: rest).map fib).sum = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an $f$-simple $n$, put $a_1=\\lfloor(i_1-1)/2\\rfloor+1$ and $a_j=\\lfloor(i_j-i_{j-1})/2\\rfloor+1$ for $2\\le j\\le h$.",
+      "id": "continued-fraction-coefficients",
+      "lean_fragment": "let coefficients (first : ℕ) (rest : List ℕ) : List ℕ :=\n    ((first - 1) / 2 + 1) ::\n      List.zipWith (fun (left right : ℕ) => (right - left) / 2 + 1)\n        (first :: rest) rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $\\Pi(n)=C(a_1,\\ldots,a_h)$, where the finite negative continued fraction is defined by $C()=0$ and $C(a_1,\\ldots,a_h)=1/(a_1-C(a_2,\\ldots,a_h))$ for $h\\ge 1$.",
+      "id": "continued-fraction-evaluation",
+      "lean_fragment": "let continuedFraction (digits : List ℕ) : ℝ :=\n    digits.foldr (fun a tail => (1 : ℝ) / ((a : ℝ) - tail)) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $F$-primitive integer $k>1$, let $m(k)$ be the numerator of the reduced fraction $\\Pi(m_F(k))=m(k)/k$ defined below. View $\\mathbb{P}=\\{m(k)/k : k>1,\\ k\\text{ is }F\\text{-primitive}\\}$ as a subset of $\\mathbb{R}$.",
+      "id": "ratio-set",
+      "lean_fragment": "let primitiveRatios : Set ℝ := {r |\n    ∃ (k n first : ℕ) (rest : List ℕ),\n      1 < k ∧\n      0 < n ∧\n      partitionCount n = k ∧\n      (∀ t : ℕ, 0 < t → t < n → partitionCount t ≠ k) ∧\n      (first :: rest).Pairwise (fun i j => i + 2 ≤ j) ∧\n      (∀ i ∈ (first :: rest), 0 < i ∧ i % 2 = first % 2) ∧\n      ((first :: rest).map fib).sum = n ∧\n      r = continuedFraction (coefficients first rest)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $\\mathbb{P}$ has infinitely many distinct limit points. A real number $x$ is a limit point if every $\\varepsilon>0$ admits an $r\\in\\mathbb{P}$ with $0<|r-x|<\\varepsilon$.",
+      "id": "infinitely-many-limit-points",
+      "lean_fragment": "Set.Infinite {x : ℝ |\n    ∀ ε : ℝ, 0 < ε → ∃ r ∈ primitiveRatios, r ≠ x ∧ |r - x| < ε}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6064c7dffa2f2856fcef2605445ec78b7608f19",
+  "reading": {
+    "en": {
+      "contribution": "The formalization defines the least positive occurrence of each count, uses its same-parity Zeckendorf expansion to form a finite negative continued fraction, and states infinitude of the resulting set of accumulation points.",
+      "credit": "F. V. Weinstein proposed the conjecture in Notes on Fibonacci Partitions, in the paragraph after Figure One of Section Eight in the cited thirteenth arXiv version. Weinstein also gave explicit ratios that yield two accumulation points.",
+      "motivation": "The histogram led Weinstein to ask whether the ratios attached to primitive Fibonacci partition counts accumulate at infinitely many real numbers. The question concerns every primitive count.",
+      "statement": "For each $F$-primitive integer $k>1$, let $m(k)$ be the numerator of the reduced fraction $\\Pi(m_F(k))=m(k)/k$ defined below. View $\\mathbb{P}=\\{m(k)/k : k>1,\\ k\\text{ is }F\\text{-primitive}\\}$ as a subset of $\\mathbb{R}$.\n\nProve or disprove that $\\mathbb{P}$ has infinitely many distinct limit points. A real number $x$ is a limit point if every $\\varepsilon>0$ admits an $r\\in\\mathbb{P}$ with $0<|r-x|<\\varepsilon$.",
+      "title": "Weinstein’s conjecture on infinitely many limit points of F-primitive ratios"
+    },
+    "zh": {
+      "contribution": "形式化用每个计数首次出现的正整数及其同奇偶的 Zeckendorf 分拆构造有限负连分数，并断言所得比值集合有无穷多个极限点。",
+      "credit": "F. V. Weinstein 在《斐波那契分拆札记》所引 arXiv 第十三版第八节图一之后提出这个猜想，并在定义八点一后的例子中给出了可导出两个极限点的显式比值。",
+      "motivation": "图一的频数分布促使 Weinstein 提出猜想，考察所有本原斐波那契分拆计数对应的比值是否在无穷多个实数处聚集。",
+      "statement": "对每个 $F$-本原整数 $k>1$，令 $m(k)$ 为下文定义的既约分数 $\\Pi(m_F(k))=m(k)/k$ 的分子。将 $\\mathbb{P}=\\{m(k)/k : k>1,\\ k\\text{ 为 }F\\text{-本原数}\\}$ 视为 $\\mathbb{R}$ 的子集。\n\n证明或否证 $\\mathbb{P}$ 有无穷多个不同的极限点。若对每个 $\\varepsilon>0$，都存在 $r\\in\\mathbb{P}$ 满足 $0<|r-x|<\\varepsilon$，则称实数 $x$ 为极限点。",
+      "title": "Weinstein 关于 F-本原比值有无穷多个极限点的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-035643-E536-FibonacciPrimitiveRatiosHaveInfinitelyManyLimitPoints",
+  "review_scope": {
+    "boundary_cases": "The count one and the integer zero are outside the primitive ratio definition. Single-part Zeckendorf expansions are allowed. The radius must be positive and each witness must differ from its center.",
+    "correspondence": {
+      "conclusion": "Infinitely many distinct real centers each have a member of the full primitive ratio set at positive distance strictly below every prescribed positive radius.",
+      "correspondence": "The shifted Fibonacci function and the bounded powerset count the source partitions. The smallest-solution and list predicates pick the desired single block. Its folded continued fraction equals the paper’s reduced ratio, and the real neighborhood predicate defines its accumulation points.",
+      "definitions": "The definitions retain the paper’s Fibonacci shift, distinct-index partitions, the least positive solution for each count, and simplicity of its Zeckendorf representation. The ratio is the corresponding finite negative continued fraction.",
+      "hypotheses": "The count is greater than one, the integer is its least positive solution, and the positive Zeckendorf indices are separated by gaps of at least two and have a common parity.",
+      "reviewer": "site-review-hslLM1-hjHtdzKEHqeuNSAgrIJgc1zbE00A1OgCuG3E",
+      "scope": "The target states the affirmative claim in the unnumbered paragraph after Figure One. The numbered conjecture that follows discusses midpoint reflection and two identified limit points.",
+      "source_statement": "In the paragraph following Figure One in Section Eight, Weinstein conjectures that the set of reduced ratios over all primitive counts has infinitely many limit points."
+    },
+    "dependencies": "The correspondence uses the elementary index bound, the unique Zeckendorf representation, the finite continued fraction in Equation Ten and the reduced denominator identity from Lemma Three dot Two and Proposition Three dot Three.",
+    "domains": "Counts and indices are natural numbers. The minimum ranges over positive integers. The source ratios are rational values viewed in the reals, and both neighborhood radii and centers are real.",
+    "nonvacuity": "The integer three realizes the count two for the first time, has a one-part Zeckendorf representation and supplies one half. The source also gives explicit primitive ratios for Fibonacci counts.",
+    "preparer": "site-publication-e6064c7dffa2f2856fcef2605445ec78b7608f19",
+    "reviewer": "site-review-hslLM1-hjHtdzKEHqeuNSAgrIJgc1zbE00A1OgCuG3E",
+    "source_sha256": "ca06de6ece614c6e01280cf49bee6292b1da5b7bb100ea3c494945f65a35c3c9",
+    "target_digest": "8aec206793a73b7d27503c21572fe073ae9e9377c5778d7563d3f4f9ee2e2575"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "F. V. Weinstein"
+    ],
+    "locator": "Section Eight, the paragraph after Figure One and immediately before Conjecture Eight dot Five.",
+    "path": "README.md",
+    "prior_credit": "F. V. Weinstein proposed the infinite limit point conjecture and gave explicit primitive ratios for Fibonacci values of the partition count in the example after Definition Eight dot One.",
+    "revision": "e6064c7dffa2f2856fcef2605445ec78b7608f19",
+    "sha256": "ca06de6ece614c6e01280cf49bee6292b1da5b7bb100ea3c494945f65a35c3c9"
+  },
+  "source_digest": "ca06de6ece614c6e01280cf49bee6292b1da5b7bb100ea3c494945f65a35c3c9",
+  "sources": {
+    "README.md": {
+      "sha256": "ca06de6ece614c6e01280cf49bee6292b1da5b7bb100ea3c494945f65a35c3c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let fib (i : ℕ) : ℕ := Nat.fib (i + 1)\n  let partitionCount (n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).powerset.filter (fun indices => indices.sum fib = n)).card\n  let coefficients (first : ℕ) (rest : List ℕ) : List ℕ :=\n    ((first - 1) / 2 + 1) ::\n      List.zipWith (fun (left right : ℕ) => (right - left) / 2 + 1)\n        (first :: rest) rest\n  let continuedFraction (digits : List ℕ) : ℝ :=\n    digits.foldr (fun a tail => (1 : ℝ) / ((a : ℝ) - tail)) 0\n  let primitiveRatios : Set ℝ := {r |\n    ∃ (k n first : ℕ) (rest : List ℕ),\n      1 < k ∧\n      0 < n ∧\n      partitionCount n = k ∧\n      (∀ t : ℕ, 0 < t → t < n → partitionCount t ≠ k) ∧\n      (first :: rest).Pairwise (fun i j => i + 2 ≤ j) ∧\n      (∀ i ∈ (first :: rest), 0 < i ∧ i % 2 = first % 2) ∧\n      ((first :: rest).map fib).sum = n ∧\n      r = continuedFraction (coefficients first rest)}\n  Set.Infinite {x : ℝ |\n    ∀ ε : ℝ, 0 < ε → ∃ r ∈ primitiveRatios, r ≠ x ∧ |r - x| < ε}\n",
+    "state": "preparing",
+    "target_digest": "8aec206793a73b7d27503c21572fe073ae9e9377c5778d7563d3f4f9ee2e2575"
+  },
+  "target_id": "proposition"
+}
